@@ -1,0 +1,374 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fac7ff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background-color: #6d3fa3;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+main {
+  padding: 20px;
+  padding-bottom: 80px;
+  flex: 1;
+}
+
+.books-container {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.add-button-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 230px);
+  gap: 20px;
+  align-items: start;
+  justify-content: start;
+}
+
+.book,
+.add-button {
+  width: 200px;
+  height: 350px;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.book {
+  background-color: white;
+  border: 1px solid gray;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.book.selected {
+  background-color: #888;
+}
+
+.book-loan-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #4caf50;
+  color: white;
+  padding: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.book img {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  margin: 0 auto 10px auto;
+  text-align: center;
+}
+
+.book img.with-badge {
+  margin-top: 25px;
+}
+
+.book h3 {
+  font-size: 14px;
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.book p {
+  font-weight: bold;
+  font-size: 18px;
+  color: #6d3fa3;
+  margin: 10px 0;
+}
+
+.book a {
+  text-decoration: none;
+}
+
+.book span {
+  display: block;
+  background-color: #5986d4;
+  color: white;
+  border: none;
+  padding: 8px;
+}
+
+.book span:hover {
+  background-color: #0056b3;
+}
+
+.add-button {
+  background-color: white;
+  border: 2px dashed gray;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.add-button:hover {
+  background-color: #d6cbe0;
+}
+
+.add-button h2 {
+  font-size: 48px;
+  margin: 0;
+  color: #6d3fa3;
+}
+
+.add-button p {
+  margin: 10px 0 0 0;
+  color: #6d3fa3;
+  font-size: 16px;
+}
+
+/* Action Button Styles (Update/Delete/Filter) */
+.action-button {
+  width: 200px;
+  height: 60px;
+  padding: 15px;
+  box-sizing: border-box;
+  background-color: white;
+  border: 2px solid gray;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s, opacity 0.3s;
+}
+
+.action-button:hover {
+  background-color: #d6cbe0;
+}
+
+.action-button p {
+  margin: 0;
+  color: #6d3fa3;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.action-button.active {
+  background-color: #6d3fa3;
+}
+
+.action-button.active p {
+  color: white;
+}
+
+/* Filter Button Styles */
+.filter-container {
+  position: relative;
+  width: 200px;
+}
+
+.filter-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border: 2px solid gray;
+  border-top: none;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.filter-option {
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.filter-option:hover {
+  background-color: #d6cbe0;
+}
+
+.filter-option.active {
+  background-color: #6d3fa3;
+  color: white;
+}
+
+.filter-category {
+  padding: 8px 15px;
+  background-color: #f0f0f0;
+  font-weight: bold;
+  font-size: 12px;
+  color: #6d3fa3;
+  text-transform: uppercase;
+}
+
+/* Loan Management View Styles */
+.loan-management-view {
+  max-width: 1200px;
+}
+
+.loan-management-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  align-items: center;
+}
+
+.loan-management-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 800px;
+}
+
+/* Footer Component Styles */
+.app-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #6d3fa3;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+  line-height: 1;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  color: #000;
+}
+
+/* Form Styles */
+.book-form-container {
+  padding: 30px;
+}
+
+.book-form-container h2 {
+  margin: 0 0 20px 0;
+  color: #6d3fa3;
+  font-size: 24px;
+  text-align: center;
+}
+
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: #333;
+  font-size: 14px;
+}
+
+.form-group input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #6d3fa3;
+  box-shadow: 0 0 0 2px rgba(109, 63, 163, 0.1);
+}
+
+.submit-button {
+  background-color: #6d3fa3;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+
+.submit-button:hover {
+  background-color: #5a2f8a;
+}

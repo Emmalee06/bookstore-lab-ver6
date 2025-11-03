@@ -1,0 +1,71 @@
+.loan-form-container {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.loan-form-container h3 {
+  margin: 0 0 20px 0;
+  color: #6d3fa3;
+}
+
+.loan-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.loan-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.loan-form-field label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.loan-form-field label .required {
+  color: #dc3545;
+  margin-left: 2px;
+}
+
+.loan-form-field input,
+.loan-form-field select {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.loan-form-submit {
+  background-color: #6d3fa3;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.loan-form-submit:hover {
+  background-color: #5a2f8a;
+}
+
+.no-books-message {
+  padding: 20px;
+  background-color: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 4px;
+  text-align: center;
+  color: #856404;
+}
+
+.no-books-message p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+}

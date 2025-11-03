@@ -1,0 +1,54 @@
+.loaned-books-container {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.loaned-books-container h3 {
+  margin: 0 0 20px 0;
+  color: #6d3fa3;
+}
+
+.loaned-books-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.loaned-book-item {
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+}
+
+.loaned-book-title {
+  margin-bottom: 8px;
+}
+
+.loaned-book-title strong {
+  color: #6d3fa3;
+}
+
+.loaned-book-details {
+  font-size: 14px;
+  color: #666;
+}
+
+.loaned-book-details div {
+  margin: 2px 0;
+}
+
+.no-loans-message {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.no-loans-message p {
+  margin: 0;
+  color: #666;
+}
